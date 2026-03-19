@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ profile_user.username }}'s Profile - Interactive Story Builder{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Profile Header -->
+    <div class="card border-0 shadow-lg mb-5">
+        <div class="card-body p-5">
+            <div class="row align-items-center">
+                <div class="col-md-3 text-center">
+                    <div class="avatar" style="width: 120px; height: 120px; background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                        <i class="fas fa-user fa-3x text-white"></i>
+                    </div>
+                </div>
+                <div class="col-md-9">
+                    <h1 class="mb-2">{{ profile_user.username }}</h1>
+                    <p class="text-muted mb-3">{{ profile_user.email }}</p>
+                    <small class="text-muted">Member since {{ profile_user.date_joined|date:"F Y" }}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="row mb-5">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <h3 class="mb-2" style="color: var(--primary-color);">{{ story_stats.created_stories }}</h3>
+                    <p class="text-muted">Stories Created</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <h3 class="mb-2" style="color: var(--secondary-color);">{{ story_stats.total_continuations }}</h3>
+                    <p class="text-muted">Continuations</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <h3 class="mb-2" style="color: var(--success-color);">{{ story_stats.total_comments }}</h3>
+                    <p class="text-muted">Comments</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <h3 class="mb-2" style="color: var(--danger-color);">{{ story_stats.total_votes_submitted }}</h3>
+                    <p class="text-muted">Votes Cast</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stories Section -->
+    <div class="row">
+        <div class="col-lg-12">
+            <h2 class="mb-4">
+                <i class="fas fa-book"></i> Stories by {{ profile_user.username }}
+            </h2>
+            
+            {% if created_stories %}
+                <div class="row">
+                    {% for story in created_stories %}
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card border-0 shadow-sm h-100 transition-card">
+                            <div class="card-body">
+                                <span class="badge rounded-pill mb-2" style="background-color: var(--primary-color);">
+                                    {{ story.get_category_display }}
+                                </span>
+                                <h5 class="card-title mb-2">
+                                    <a href="{% url 'story_detail' story.pk %}" class="text-decoration-none" style="color: var(--primary-color);">
+                                        {{ story.title|truncatewords:6 }}
+                                    </a>
+                                </h5>
+                                <p class="card-text text-muted small">{{ story.description|truncatewords:12 }}</p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <small class="text-muted">
+                                        <i class="fas fa-eye"></i> {{ story.view_count }}
+                                    </small>
+                                    <small class="text-muted">
+                                        <i class="fas fa-code-branch"></i> {{ story.get_continuation_count }}
+                                    </small>
+                                    <small class="text-muted">
+                                        <i class="fas fa-heart" style="color: var(--danger-color);"></i> {{ story.total_votes }}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i> {{ profile_user.username }} hasn't created any stories yet.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .transition-card {
+        transition: all 0.3s ease;
+    }
+    .transition-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15) !important;
+    }
+</style>
+{% endblock %}

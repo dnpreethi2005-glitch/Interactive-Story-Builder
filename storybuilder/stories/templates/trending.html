@@ -1,0 +1,110 @@
+nn{% extends 'base.html' %}
+
+{% block title %}Trending - Interactive Story Builder{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="mb-2">
+                <i class="fas fa-fire" style="color: var(--danger-color);"></i> Trending Stories
+            </h1>
+            <p class="text-muted">Discover the hottest collaborative stories from our community</p>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <!-- Filter Form -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <form method="GET" class="row g-3">
+                        <div class="col-md-4">
+                            {{ form.query }}
+                        </div>
+                        <div class="col-md-4">
+                            {{ form.category }}
+                        </div>
+                        <div class="col-md-4">
+                            <button type="submit" class="btn btn-primary w-100" style="background-color: var(--primary-color); border: none;">
+                                <i class="fas fa-search"></i> Filter
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Stories List -->
+            {% if stories %}
+                {% for story in stories %}
+                <div class="card border-0 shadow-sm mb-3 transition-card" style="border-left: 4px solid var(--primary-color);">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="card-title mb-0">
+                                        <a href="{% url 'story_detail' story.pk %}" class="text-decoration-none" style="color: var(--primary-color);">
+                                            {{ story.title }}
+                                        </a>
+                                    </h5>
+                                    <span class="badge rounded-pill" style="background-color: var(--primary-color);">
+                                        {{ story.get_category_display }}
+                                    </span>
+                                </div>
+                                <p class="card-text text-muted mb-2">{{ story.description|truncatewords:30 }}</p>
+                                <small class="text-muted">
+                                    By <strong>{{ story.created_by.username }}</strong> • {{ story.created_date|date:"M d, Y" }}
+                                </small>
+                            </div>
+                            <div class="col-md-3 text-end">
+                                <div class="mb-2">
+                                    <i class="fas fa-heart" style="color: var(--danger-color);"></i>
+                                    <strong>{{ story.total_votes }}</strong>
+                                    <small>votes</small>
+                                </div>
+                                <div class="mb-2">
+                                    <i class="fas fa-eye"></i>
+                                    <strong>{{ story.view_count }}</strong>
+                                    <small>views</small>
+                                </div>
+                                <div>
+                                    <i class="fas fa-code-branch"></i>
+                                    <strong>{{ story.continuation_count }}</strong>
+                                    <small>branches</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="alert alert-info" role="alert">
+                    <i class="fas fa-info-circle"></i> No stories found matching your filters.
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm" style="border-top: 4px solid var(--success-color);">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-trophy"></i> Top Contributors
+                    </h5>
+                    <p class="text-muted small">Users with the most engaging stories this week.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .transition-card {
+        transition: all 0.3s ease;
+    }
+    .transition-card:hover {
+        transform: translateX(5px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+    }
+</style>
+{% endblock %}

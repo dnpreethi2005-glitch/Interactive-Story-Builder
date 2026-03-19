@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Story - Interactive Story Builder{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header p-4" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); color: white;">
+                    <h2 class="mb-0">
+                        <i class="fas fa-pen-fancy"></i> Create New Story
+                    </h2>
+                </div>
+
+                <div class="card-body p-4">
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+                            <label for="{{ form.title.id_for_label }}" class="form-label fw-bold">
+                                <i class="fas fa-heading"></i> Story Title
+                            </label>
+                            {{ form.title }}
+                            <small class="text-muted d-block mt-1">Make it catchy and descriptive (max 300 characters)</small>
+                            {% if form.title.errors %}
+                                <small class="text-danger d-block">{{ form.title.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="{{ form.category.id_for_label }}" class="form-label fw-bold">
+                                <i class="fas fa-layer-group"></i> Category
+                            </label>
+                            {{ form.category }}
+                            {% if form.category.errors %}
+                                <small class="text-danger d-block">{{ form.category.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="{{ form.description.id_for_label }}" class="form-label fw-bold">
+                                <i class="fas fa-book"></i> Story Beginning
+                            </label>
+                            <small class="text-muted d-block mb-2">Write the opening of your story that others will continue</small>
+                            {{ form.description }}
+                            <small class="text-muted d-block mt-1">Write at least 200 words to set the stage</small>
+                            {% if form.description.errors %}
+                                <small class="text-danger d-block">{{ form.description.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{% url 'home' %}" class="btn btn-outline-secondary">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-lg" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); color: white; border: none;">
+                                <i class="fas fa-rocket"></i> Launch Story
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Story Tips Card -->
+            <div class="card border-0 shadow-sm mt-4" style="border-left: 4px solid var(--success-color);">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-lightbulb"></i> Tips for Great Opening
+                    </h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><i class="fas fa-check text-success"></i> Start with an interesting hook</li>
+                        <li><i class="fas fa-check text-success"></i> Introduce main character or setting</li>
+                        <li><i class="fas fa-check text-success"></i> Leave room for others to continue</li>
+                        <li><i class="fas fa-check text-success"></i> Use clear, engaging language</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control, .form-select {
+        border-radius: 8px;
+        border: 1px solid #e5e7eb;
+        padding: 10px 15px;
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+    }
+</style>
+{% endblock %}
